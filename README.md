@@ -1,6 +1,6 @@
 # Attachment Migrator UI
 
-Vanilla JS SPA built with Vite. Runs alongside the [backend](https://github.com/ispykenya/ispy-minds-api) to visualise and control Odoo attachment migration.
+Vanilla JS SPA built with Vite. Runs alongside the [backend](https://github.com/tyrmoga/attachment_migrator) to visualise and control Odoo attachment migration.
 
 ## What it does
 
