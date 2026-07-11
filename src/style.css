@@ -1,0 +1,320 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f5f5;
+  color: #333;
+  padding: 24px;
+}
+
+h1 { margin-bottom: 20px; font-size: 24px; }
+
+.tabs { display: flex; gap: 4px; margin-bottom: 16px; }
+
+.tab {
+  padding: 10px 24px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 6px 6px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+
+.tab:hover { background: #eef; }
+
+.tab.active {
+  background: #0066cc;
+  color: #fff;
+  border-color: #0066cc;
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.toolbar button, .toolbar .status-text {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: #0066cc;
+  color: #fff;
+}
+.btn-primary:hover { background: #0052a3; }
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.1);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+th, td {
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+th {
+  background: #f8f9fa;
+  font-weight: 600;
+}
+
+tr:hover { background: #f0f7ff; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-zero { background: #e9ecef; color: #666; }
+.badge-has { background: #d4edda; color: #155724; }
+
+.btn-sm {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.btn-migrate {
+  background: #28a745;
+  color: #fff;
+}
+.btn-migrate:hover { background: #218838; }
+.btn-migrate:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.log {
+  margin-top: 20px;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 14px;
+  border-radius: 6px;
+  font-family: 'Consolas', 'Monaco', 'Cascadia Code', monospace;
+  font-size: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.log .info { color: #6bcbef; }
+.log .success { color: #4ec9b0; }
+.log .error { color: #f48771; }
+
+.empty {
+  padding: 32px;
+  text-align: center;
+  color: #999;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid #ccc;
+  border-top-color: #0066cc;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+  margin: 20px auto;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+
+.login-card {
+  background: #fff;
+  padding: 36px 40px;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.1);
+  width: 100%;
+  max-width: 380px;
+}
+
+.login-card h1 { margin-bottom: 4px; font-size: 22px; }
+.login-sub { color: #888; margin-bottom: 24px; font-size: 14px; }
+
+.login-card label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #555;
+}
+
+.login-card input[type="text"],
+.login-card input[type="password"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+  margin-bottom: 16px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.login-card input:focus { border-color: #0066cc; }
+
+.login-card button[type="submit"] {
+  width: 100%;
+  padding: 11px;
+  background: #0066cc;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-card button[type="submit"]:hover { background: #0052a3; }
+.login-card button[type="submit"]:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.login-error {
+  color: #dc3545;
+  font-size: 13px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.btn-logout {
+  padding: 7px 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  color: #666;
+}
+
+.btn-logout:hover { background: #f5f5f5; color: #333; }
+
+.tab.dlq-tab { border-color: #dc3545; color: #dc3545; }
+.tab.dlq-tab.active { background: #dc3545; color: #fff; border-color: #dc3545; }
+
+.error-cell {
+  color: #dc3545;
+  font-size: 12px;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btn-retry {
+  background: #ffc107;
+  color: #333;
+}
+.btn-retry:hover { background: #e0a800; }
+
+.tab.dup-tab { border-color: #fd7e14; color: #fd7e14; }
+.tab.dup-tab.active { background: #fd7e14; color: #fff; border-color: #fd7e14; }
+
+.dup-card {
+  background: #fff;
+  border: 1px solid #e0a800;
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.dup-header {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.dup-model {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 8px;
+  background: #fff3cd;
+  color: #856404;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dup-picker {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.dup-label {
+  font-size: 13px;
+  color: #555;
+  white-space: nowrap;
+}
+
+.dup-select {
+  padding: 7px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+  flex: 1;
+  min-width: 200px;
+}
+
+#progressBar {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+
+.progress-label { font-size: 13px; margin-bottom: 8px; }
+
+.progress-track {
+  height: 10px;
+  background: #e9ecef;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0066cc, #28a745);
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+
+.progress-stats { font-size: 12px; color: #666; margin-top: 4px; }
+
+.btn-confirm-dup {
+  background: #fd7e14;
+  color: #fff;
+}
+.btn-confirm-dup:hover { background: #e06b00; }
+.btn-confirm-dup:disabled { opacity: 0.5; cursor: not-allowed; }
